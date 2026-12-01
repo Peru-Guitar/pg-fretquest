@@ -1,9 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import Script from "next/script";
 import type { ReactNode } from "react";
 import "@fontsource-variable/plus-jakarta-sans";
 import "@fontsource-variable/geist-mono";
 import "@/styles/globals.css";
+import { GoogleAnalytics } from "@next/third-parties/google";
+import { ClarityInit } from "@/components/ClarityInit";
 import { AppShell } from "@/components/AppShell";
 import { CopyGuard } from "@/components/CopyGuard";
 import { LinkTracker } from "@/components/LinkTracker";
@@ -30,16 +31,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <CopyGuard/>
       <LinkTracker/>
       {process.env.NODE_ENV === "production" && (
-        <>
-          <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`} strategy="afterInteractive" />
-          <Script id="ga4" strategy="afterInteractive">
-            {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA_MEASUREMENT_ID}');`}
-          </Script>
-          <Script id="clarity" strategy="afterInteractive">
-            {`(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","${CLARITY_PROJECT_ID}");`}
-          </Script>
-        </>
-      )}
+          <>
+            <GoogleAnalytics gaId={GA_MEASUREMENT_ID} />
+            <ClarityInit projectId={CLARITY_PROJECT_ID} />
+          </>
+        )}
     </body>
   </html>;
 }
